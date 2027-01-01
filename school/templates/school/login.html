@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | The Knowledge School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex min-h-screen items-center justify-center bg-emerald-950 p-4">
+  <form method="post" class="w-full max-w-md rounded-3xl bg-white p-8 shadow">
+    {% csrf_token %}
+    <h1 class="text-center text-3xl font-bold">The Knowledge School</h1>
+    <p class="mb-6 text-center text-slate-500">School Management System</p>
+    {{ form.as_p }}
+    <button class="mt-2 w-full rounded-lg bg-emerald-700 py-3 font-semibold text-white">Login</button>
+    <p class="mt-4 text-center text-sm text-slate-500">Super Admin, Admin, Teacher, Student and Parent Portal</p>
+  </form>
+  <style>
+    form p { margin-bottom: 1rem; }
+    form label { display: block; font-weight: 600; margin-bottom: .25rem; }
+    form input { width: 100%; border: 1px solid #cbd5e1; border-radius: .5rem; padding: .6rem .75rem; }
+  </style>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends 'school/base.html' %}
+{% block content %}
+<h2 class="mb-2 text-4xl font-black">Contact Us</h2>
+<p class="mb-6 text-slate-600">We are happy to help students and parents.</p>
+<div class="grid gap-5 lg:grid-cols-2">
+  <div class="space-y-4">
+    <div class="rounded-3xl bg-white p-6 shadow"><p class="text-3xl">📍</p><h3 class="mt-2 text-xl font-extrabold">Address</h3><p class="text-slate-600">Main Campus, Knowledge Road, Lahore, Pakistan</p></div>
+    <div class="rounded-3xl bg-white p-6 shadow"><p class="text-3xl">📞</p><h3 class="mt-2 text-xl font-extrabold">Phone</h3><p class="text-slate-600">0300-1234567</p></div>
+    <div class="rounded-3xl bg-white p-6 shadow"><p class="text-3xl">✉️</p><h3 class="mt-2 text-xl font-extrabold">Email</h3><p class="text-slate-600">info@theknowledgeschool.edu.pk</p></div>
+  </div>
+  <form class="rounded-3xl bg-white p-6 shadow">
+    <h3 class="mb-4 text-2xl font-extrabold">Send a Message</h3>
+    <input class="mb-3 w-full rounded-xl border px-4 py-3" placeholder="Your Name">
+    <input class="mb-3 w-full rounded-xl border px-4 py-3" placeholder="Phone Number">
+    <textarea class="mb-3 w-full rounded-xl border px-4 py-3" rows="5" placeholder="Your Message"></textarea>
+    <button type="button" class="w-full rounded-xl bg-emerald-700 py-3 font-bold text-white">Send Message</button>
+  </form>
+</div>
+{% endblock %}

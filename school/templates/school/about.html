@@ -1,0 +1,16 @@
+{% extends 'school/base.html' %}
+{% block content %}
+<div class="overflow-hidden rounded-3xl bg-white shadow">
+  <img class="h-72 w-full object-cover" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=80" alt="School">
+  <div class="p-8">
+    <p class="text-sm font-bold uppercase tracking-widest text-emerald-700">About Us</p>
+    <h2 class="mt-2 text-4xl font-black">The Knowledge School</h2>
+    <p class="mt-4 leading-7 text-slate-600">The Knowledge School is committed to quality education, character building and modern learning. Our School Management System helps administration, teachers, students and parents stay connected.</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      <div class="rounded-2xl bg-emerald-50 p-5"><h3 class="font-extrabold">Our Mission</h3><p class="mt-2 text-slate-600">To provide strong education with discipline and values.</p></div>
+      <div class="rounded-2xl bg-sky-50 p-5"><h3 class="font-extrabold">Our Vision</h3><p class="mt-2 text-slate-600">To prepare confident students for a successful future.</p></div>
+      <div class="rounded-2xl bg-amber-50 p-5"><h3 class="font-extrabold">Our Values</h3><p class="mt-2 text-slate-600">Respect, honesty, hard work and responsibility.</p></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

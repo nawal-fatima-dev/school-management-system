@@ -1,0 +1,37 @@
+{% extends 'school/base.html' %}
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+  <div>
+    <p class="text-sm font-bold uppercase tracking-widest text-emerald-700">The Knowledge School</p>
+    <h2 class="text-4xl font-black">{{ title }}</h2>
+    <p class="mt-1 text-slate-500">Total records: {{ items|length }}</p>
+  </div>
+  <a href="add/" class="rounded-2xl bg-emerald-700 px-5 py-3 font-bold text-white shadow hover:bg-emerald-800">+ Add New</a>
+</div>
+
+<form method="get" class="mb-5 flex gap-3">
+  <input name="q" value="{{ request.GET.q }}" placeholder="Search records..." class="w-full rounded-2xl border bg-white px-5 py-3 shadow-sm outline-none focus:border-emerald-600">
+  <button class="rounded-2xl bg-slate-900 px-6 py-3 font-bold text-white">Search</button>
+</form>
+
+<div class="overflow-hidden rounded-3xl bg-white shadow">
+  <div class="grid grid-cols-[1fr_auto] bg-emerald-900 px-6 py-4 font-bold text-white">
+    <span>Record</span>
+    <span>Actions</span>
+  </div>
+  {% for item in items %}
+  <div class="grid grid-cols-[1fr_auto] items-center gap-4 border-b px-6 py-4 hover:bg-emerald-50">
+    <div class="flex items-center gap-4">
+      <span class="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 font-black text-emerald-800">{{ forloop.counter }}</span>
+      <span class="font-semibold">{{ item }}</span>
+    </div>
+    <div class="flex gap-2">
+      <a href="{{ item.id }}/edit/" class="rounded-xl bg-sky-100 px-4 py-2 font-bold text-sky-700">Edit</a>
+      <a href="{{ item.id }}/delete/" class="rounded-xl bg-red-100 px-4 py-2 font-bold text-red-700">Delete</a>
+    </div>
+  </div>
+  {% empty %}
+  <p class="p-8 text-center text-slate-500">No records found. Add your first record.</p>
+  {% endfor %}
+</div>
+{% endblock %}

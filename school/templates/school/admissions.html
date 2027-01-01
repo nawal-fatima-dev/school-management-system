@@ -1,0 +1,22 @@
+{% extends 'school/base.html' %}
+{% block content %}
+<div class="rounded-3xl bg-gradient-to-r from-emerald-900 to-teal-700 p-8 text-white shadow">
+  <p class="text-sm uppercase tracking-widest text-emerald-200">Admissions Open</p>
+  <h2 class="mt-2 text-4xl font-black">Join The Knowledge School</h2>
+  <p class="mt-2 text-emerald-100">Admissions are open for Play Group to Class 10.</p>
+</div>
+<div class="mt-6 grid gap-5 md:grid-cols-3">
+  <div class="rounded-3xl bg-white p-6 shadow"><p class="text-4xl">📝</p><h3 class="mt-3 text-xl font-extrabold">Step 1: Apply</h3><p class="mt-2 text-slate-600">Fill the admission form at the school office.</p></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><p class="text-4xl">🎤</p><h3 class="mt-3 text-xl font-extrabold">Step 2: Interview</h3><p class="mt-2 text-slate-600">Student and parents meet the school team.</p></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><p class="text-4xl">🎓</p><h3 class="mt-3 text-xl font-extrabold">Step 3: Enroll</h3><p class="mt-2 text-slate-600">Submit documents and start classes.</p></div>
+</div>
+<div class="mt-6 rounded-3xl bg-white p-6 shadow">
+  <h3 class="text-2xl font-extrabold">Required Documents</h3>
+  <ul class="mt-3 list-disc space-y-2 pl-6 text-slate-600">
+    <li>Student B-Form copy</li>
+    <li>Father CNIC copy</li>
+    <li>Previous school report card</li>
+    <li>Two passport size photos</li>
+  </ul>
+</div>
+{% endblock %}

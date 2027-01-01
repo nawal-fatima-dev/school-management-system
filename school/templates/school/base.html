@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Knowledge School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <div class="flex min-h-screen">
+    <aside class="hidden w-72 bg-gradient-to-b from-emerald-950 via-emerald-900 to-teal-800 text-white shadow-2xl md:block">
+      <div class="border-b border-white/10 p-6">
+        <div class="flex items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400 text-2xl font-black text-emerald-950">K</div>
+          <div>
+            <h1 class="text-xl font-extrabold leading-tight">The Knowledge School</h1>
+            <p class="text-xs uppercase tracking-widest text-emerald-200">Management System</p>
+          </div>
+        </div>
+      </div>
+      <nav class="space-y-1 p-4 text-sm font-medium">
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'dashboard' %}">🏠 Dashboard</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'about' %}">ℹ️ About</a>
+<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'services' %}">🛎️ Services</a>
+<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'portals' %}">👥 Portals</a>
+<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'admissions' %}">📝 Admissions</a>
+<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'gallery' %}">🖼️ Gallery</a>
+<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'contact' %}">📞 Contact</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'student_list' %}">🎓 Students</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'teacher_list' %}">👩‍🏫 Teachers</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'class_list' %}">🏫 Classes</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'attendance_list' %}">✅ Attendance</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'fee_list' %}">💰 Fees</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'result_list' %}">📊 Results</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'timetable_list' %}">🕘 Timetable</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'notice_list' %}">📢 Notices</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'book_list' %}">📚 Library</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'transport_list' %}">🚌 Transport</a>
+        <a class="block rounded-xl bg-amber-400 px-4 py-3 font-bold text-emerald-950" href="/admin/">⭐ Super Admin Panel</a>
+      </nav>
+      <div class="m-4 rounded-2xl bg-white/10 p-4">
+        <p class="text-sm font-semibold">Portals</p>
+        <p class="mt-1 text-xs leading-5 text-emerald-100">Super Admin, Admin, Teacher, Student and Parent</p>
+      </div>
+    </aside>
+    <main class="flex-1 p-6 lg:p-8">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white px-6 py-4 shadow">
+        <div>
+          <p class="text-sm text-slate-500">Welcome back</p>
+          <p class="text-lg font-extrabold">{{ user.username }}</p>
+        </div>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="rounded-xl bg-red-600 px-5 py-2 font-semibold text-white shadow hover:bg-red-700">Logout</button>
+        </form>
+      </div>
+      {% block content %}{% endblock %}
+      <footer class="mt-10 rounded-3xl bg-emerald-950 p-6 text-center text-emerald-100">
+  <p class="text-xl font-black text-white">The Knowledge School</p>
+  <p class="mt-1 text-sm">School Management System • Super Admin • Admin • Teacher • Student • Parent</p>
+  <p class="mt-2 text-xs">© 2026 The Knowledge School. All rights reserved.</p>
+</footer>
+    </main>
+  </div>
+</body>
+</html>

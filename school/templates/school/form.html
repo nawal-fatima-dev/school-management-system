@@ -1,0 +1,15 @@
+{% extends 'school/base.html' %}
+{% block content %}
+<h2 class="mb-6 text-3xl font-bold">{{ title }}</h2>
+<form method="post" class="max-w-2xl rounded-2xl bg-white p-6 shadow">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="mt-4 rounded-lg bg-emerald-700 px-5 py-2 text-white">Save</button>
+  <a href="javascript:history.back()" class="ml-3 font-semibold text-slate-600">Back</a>
+</form>
+<style>
+  form p { margin-bottom: 1rem; }
+  form label { display: block; font-weight: 600; margin-bottom: .25rem; }
+  form input, form select, form textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: .5rem; padding: .5rem .75rem; }
+</style>
+{% endblock %}

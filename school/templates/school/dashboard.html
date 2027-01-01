@@ -1,0 +1,24 @@
+{% extends 'school/base.html' %}
+{% block content %}
+<div class="mb-6 overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-900 to-teal-700 p-8 text-white shadow">
+  <p class="text-sm uppercase tracking-widest text-emerald-200">The Knowledge School</p>
+  <h2 class="mt-2 text-4xl font-black">School Dashboard</h2>
+  <p class="mt-2 max-w-2xl text-emerald-100">Manage students, teachers, classes, attendance, fees, results, timetable, library and transport from one professional system.</p>
+</div>
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="rounded-3xl bg-white p-6 shadow"><div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl">🎓</div><p class="text-slate-500">Total Students</p><p class="mt-1 text-4xl font-black">{{ students }}</p></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-2xl">👩‍🏫</div><p class="text-slate-500">Total Teachers</p><p class="mt-1 text-4xl font-black">{{ teachers }}</p></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl">🏫</div><p class="text-slate-500">Total Classes</p><p class="mt-1 text-4xl font-black">{{ classes }}</p></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-green-100 text-2xl">✅</div><p class="text-slate-500">Present Records</p><p class="mt-1 text-4xl font-black">{{ present_today }}</p></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-100 text-2xl">💰</div><p class="text-slate-500">Pending Fees</p><p class="mt-1 text-4xl font-black">{{ pending_fees }}</p></div>
+  <div class="rounded-3xl bg-emerald-900 p-6 text-white shadow"><p class="text-emerald-200">Portals</p><p class="mt-2 text-xl font-extrabold">Super Admin • Admin</p><p class="text-emerald-100">Teacher • Student • Parent</p></div>
+</div>
+<div class="mt-6 rounded-3xl bg-white p-6 shadow">
+  <h3 class="mb-4 text-2xl font-extrabold">Latest Notices</h3>
+  {% for notice in notices %}
+    <div class="rounded-2xl bg-slate-50 p-4 mb-3"><p class="font-bold">{{ notice.title }}</p><p class="text-slate-600">{{ notice.message }}</p></div>
+  {% empty %}
+    <p class="text-slate-500">No notices yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'school/base.html' %}
+{% block content %}
+<h2 class="mb-2 text-4xl font-black">User Portals</h2>
+<p class="mb-6 text-slate-600">Every user has a separate portal with role-based access.</p>
+<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+  <div class="rounded-3xl bg-emerald-900 p-6 text-white shadow"><p class="text-4xl">⭐</p><h3 class="mt-3 text-xl font-extrabold">Super Admin Portal</h3><p class="mt-2 text-emerald-100">Full control of the complete school system.</p><a href="/admin/" class="mt-4 inline-block rounded-xl bg-amber-400 px-4 py-2 font-bold text-emerald-950">Open Panel</a></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><p class="text-4xl">🛡️</p><h3 class="mt-3 text-xl font-extrabold">Admin Portal</h3><p class="mt-2 text-slate-600">Manage students, teachers, classes and fees.</p><p class="mt-3 font-semibold">admin / demo12345</p></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><p class="text-4xl">👩‍🏫</p><h3 class="mt-3 text-xl font-extrabold">Teacher Portal</h3><p class="mt-2 text-slate-600">Attendance, timetable and student results.</p><p class="mt-3 font-semibold">teacher / demo12345</p></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><p class="text-4xl">🎓</p><h3 class="mt-3 text-xl font-extrabold">Student Portal</h3><p class="mt-2 text-slate-600">Attendance, fees, timetable and results.</p><p class="mt-3 font-semibold">student / demo12345</p></div>
+  <div class="rounded-3xl bg-white p-6 shadow"><p class="text-4xl">👨‍👩‍👧</p><h3 class="mt-3 text-xl font-extrabold">Parent Portal</h3><p class="mt-2 text-slate-600">Child attendance, fees, notices and results.</p><p class="mt-3 font-semibold">parent / demo12345</p></div>
+</div>
+{% endblock %}
