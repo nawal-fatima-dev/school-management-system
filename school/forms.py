@@ -1,5 +1,5 @@
 from django import forms
-from .models import SchoolClass, Student, Teacher, Attendance, Fee, Notice, Timetable, Result, Book, Transport
+from .models import SchoolClass, Student, Teacher, Attendance, Fee, Notice, Timetable, Result, Book, Transport, AdmissionApplication
 
 
 class SchoolClassForm(forms.ModelForm):
@@ -66,3 +66,8 @@ class TransportForm(forms.ModelForm):
     class Meta:
         model = Transport
         fields = '__all__'
+class AdmissionApplicationForm(forms.ModelForm):
+    class Meta:
+        model = AdmissionApplication
+        fields = ['student_name', 'father_name', 'email', 'phone', 'class_applying', 'address']
+        

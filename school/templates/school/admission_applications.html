@@ -1,0 +1,31 @@
+{% extends 'school/base.html' %}
+{% block content %}
+<div class="rounded-3xl bg-white p-6 shadow">
+  <h2 class="text-3xl font-black">Admission Applications</h2>
+  <p class="mt-1 text-slate-600">Online admission forms submitted by parents and students.</p>
+  <div class="mt-5 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <tr class="border-b bg-slate-50">
+        <th class="p-3">Student</th><th class="p-3">Father</th><th class="p-3">Email</th>
+        <th class="p-3">Phone</th><th class="p-3">Class</th><th class="p-3">Status</th><th class="p-3">Action</th>
+      </tr>
+      {% for a in applications %}
+      <tr class="border-b">
+        <td class="p-3 font-bold">{{ a.student_name }}</td>
+        <td class="p-3">{{ a.father_name }}</td>
+        <td class="p-3">{{ a.email }}</td>
+        <td class="p-3">{{ a.phone }}</td>
+        <td class="p-3">{{ a.class_applying }}</td>
+        <td class="p-3"><span class="rounded-full bg-amber-100 px-3 py-1 font-bold text-amber-800">{{ a.status }}</span></td>
+        <td class="p-3">
+          <a class="rounded-xl bg-emerald-700 px-3 py-2 font-bold text-white" href="{% url 'admission_status' a.pk 'approved' %}">Approve</a>
+          <a class="rounded-xl bg-red-600 px-3 py-2 font-bold text-white" href="{% url 'admission_status' a.pk 'rejected' %}">Reject</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td class="p-3" colspan="7">No admission applications yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

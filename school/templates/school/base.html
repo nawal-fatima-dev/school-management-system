@@ -21,11 +21,12 @@
       <nav class="space-y-1 p-4 text-sm font-medium">
         <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'dashboard' %}">🏠 Dashboard</a>
         <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'about' %}">ℹ️ About</a>
-<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'services' %}">🛎️ Services</a>
-<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'portals' %}">👥 Portals</a>
-<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'admissions' %}">📝 Admissions</a>
-<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'gallery' %}">🖼️ Gallery</a>
-<a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'contact' %}">📞 Contact</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'services' %}">🛎️ Services</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'portals' %}">👥 Portals</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'admissions' %}">📝 Admissions</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'admission_applications' %}">✅ Admission Applications</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'gallery' %}">🖼️ Gallery</a>
+        <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'contact' %}">📞 Contact</a>
         <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'student_list' %}">🎓 Students</a>
         <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'teacher_list' %}">👩‍🏫 Teachers</a>
         <a class="block rounded-xl px-4 py-3 hover:bg-white/10" href="{% url 'class_list' %}">🏫 Classes</a>
@@ -56,10 +57,10 @@
       </div>
       {% block content %}{% endblock %}
       <footer class="mt-10 rounded-3xl bg-emerald-950 p-6 text-center text-emerald-100">
-  <p class="text-xl font-black text-white">The Knowledge School</p>
-  <p class="mt-1 text-sm">School Management System • Super Admin • Admin • Teacher • Student • Parent</p>
-  <p class="mt-2 text-xs">© 2026 The Knowledge School. All rights reserved.</p>
-</footer>
+        <p class="text-xl font-black text-white">The Knowledge School</p>
+        <p class="mt-1 text-sm">School Management System • Super Admin • Admin • Teacher • Student • Parent</p>
+        <p class="mt-2 text-xs">© 2026 The Knowledge School. All rights reserved.</p>
+      </footer>
     </main>
   </div>
 </body>

@@ -128,3 +128,22 @@ class Transport(models.Model):
 
     def __str__(self):
         return f"{self.route_name} - {self.vehicle_number}"
+
+
+class AdmissionApplication(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('approved', 'Approved'),
+        ('rejected', 'Rejected'),
+    ]
+    student_name = models.CharField(max_length=100)
+    father_name = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    class_applying = models.CharField(max_length=50)
+    address = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.student_name} - {self.class_applying} - {self.status}"

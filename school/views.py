@@ -1,7 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import SchoolClass, Student, Teacher, Attendance, Fee, Notice, Timetable, Result, Book, Transport
-from .forms import SchoolClassForm, StudentForm, TeacherForm, AttendanceForm, FeeForm, NoticeForm, TimetableForm, ResultForm, BookForm, TransportForm
+from .models import SchoolClass, Student, Teacher, Attendance, Fee, Notice, Timetable, Result, Book, Transport, AdmissionApplication
+from .forms import SchoolClassForm, StudentForm, TeacherForm, AttendanceForm, FeeForm, NoticeForm, TimetableForm, ResultForm, BookForm, TransportForm, AdmissionApplicationForm
 
 
 @login_required
@@ -12,6 +12,7 @@ def dashboard(request):
         'classes': SchoolClass.objects.count(),
         'notices': Notice.objects.order_by('-created_at')[:5],
         'pending_fees': Fee.objects.filter(paid=False).count(),
+        'pending_admissions': AdmissionApplication.objects.filter(status='pending').count(),
         'present_today': Attendance.objects.filter(status='present').count(),
     }
     return render(request, 'school/dashboard.html', context)
@@ -86,11 +87,29 @@ def portals(request):
     return render(request, 'school/portals.html')
 
 
-@login_required
 def admissions(request):
-    return render(request, 'school/admissions.html')
+    form = AdmissionApplicationForm(request.POST or None)
+    success = False
+    if form.is_valid():
+        form.save()
+        success = True
+        form = AdmissionApplicationForm()
+    return render(request, 'school/admissions.html', {'form': form, 'success': success})
 
 
 @login_required
 def gallery(request):
     return render(request, 'school/gallery.html')
+@login_required
+def admission_applications(request):
+    applications = AdmissionApplication.objects.order_by('-created_at')
+    return render(request, 'school/admission_applications.html', {'applications': applications})
+
+
+@login_required
+def admission_status(request, pk, status):
+    application = get_object_or_404(AdmissionApplication, pk=pk)
+    if status in ['approved', 'rejected', 'pending']:
+        application.status = status
+        application.save()
+    return redirect('admission_applications')
