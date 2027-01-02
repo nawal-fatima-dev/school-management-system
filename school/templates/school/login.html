@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login | The Knowledge School</title>
+  <title>Sign In | The Knowledge School</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="flex min-h-screen items-center justify-center bg-emerald-950 p-4">
   <form method="post" class="w-full max-w-md rounded-3xl bg-white p-8 shadow">
     {% csrf_token %}
     <h1 class="text-center text-3xl font-bold">The Knowledge School</h1>
-    <p class="mb-6 text-center text-slate-500">School Management System</p>
-    {{ form.as_p }}
-    <button class="mt-2 w-full rounded-lg bg-emerald-700 py-3 font-semibold text-white">Login</button>
+    <p class="mb-6 text-center text-slate-500">Sign in with your email</p>
+    {% if error %}<p class="mb-4 rounded-2xl bg-red-100 p-3 font-bold text-red-700">{{ error }}</p>{% endif %}
+    <label class="mb-1 block font-semibold">Email or Username</label>
+    <input name="email" class="mb-4 w-full rounded-xl border border-slate-300 px-4 py-3" placeholder="Enter your email" required>
+    <label class="mb-1 block font-semibold">Password</label>
+    <input name="password" type="password" class="mb-4 w-full rounded-xl border border-slate-300 px-4 py-3" placeholder="Enter your password" required>
+    <button class="mt-2 w-full rounded-xl bg-emerald-700 py-3 font-semibold text-white">Sign In</button>
     <p class="mt-4 text-center text-sm text-slate-500">Super Admin, Admin, Teacher, Student and Parent Portal</p>
+    <p class="mt-2 text-center text-sm"><a class="font-bold text-emerald-700" href="{% url 'admissions' %}">Apply for Online Admission</a></p>
   </form>
-  <style>
-    form p { margin-bottom: 1rem; }
-    form label { display: block; font-weight: 600; margin-bottom: .25rem; }
-    form input { width: 100%; border: 1px solid #cbd5e1; border-radius: .5rem; padding: .6rem .75rem; }
-  </style>
 </body>
 </html>

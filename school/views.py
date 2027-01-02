@@ -113,3 +113,19 @@ def admission_status(request, pk, status):
         application.status = status
         application.save()
     return redirect('admission_applications')
+
+def email_login(request):
+    from django.contrib.auth import authenticate, login
+    from django.contrib.auth.models import User
+    error = ''
+    if request.method == 'POST':
+        email_or_username = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+        user_obj = User.objects.filter(email__iexact=email_or_username).first()
+        username = user_obj.username if user_obj else email_or_username
+        user = authenticate(request, username=username, password=password)
+        if user:
+            login(request, user)
+            return redirect('dashboard')
+        error = 'Email or password is incorrect.'
+    return render(request, 'school/login.html', {'error': error})
